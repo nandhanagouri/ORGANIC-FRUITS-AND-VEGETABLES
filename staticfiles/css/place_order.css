@@ -1,0 +1,19 @@
+.order-success {
+    text-align: center;
+    margin-top: 80px;
+}
+
+.order-success h2 {
+    color: green;
+    margin-bottom: 10px;
+}
+
+.home-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: green;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}

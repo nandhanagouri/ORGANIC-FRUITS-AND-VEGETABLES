@@ -1,0 +1,18 @@
+.orders-container {
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+.order-box {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+}

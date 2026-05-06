@@ -1,0 +1,30 @@
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.cart-details {
+    flex: 1; /* pushes everything else to right */
+}
+
+.cart-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cart-price {
+    font-weight: bold;
+}
+
+.remove-btn {
+    padding: 4px 7px;
+    font-size: 0.7rem;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    
+}

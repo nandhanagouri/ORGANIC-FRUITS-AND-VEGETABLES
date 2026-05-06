@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="order-success">
+    <h2>🎉 Order Placed Successfully!</h2>
+    <p>Thank you for your purchase.</p>
+
+    <a href="{% url 'home' %}" class="home-btn">Continue Shopping</a>
+</div>
+
+{% endblock %}

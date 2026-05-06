@@ -1,0 +1,89 @@
+
+.home {
+text-align: center;
+margin-top: 80px;
+padding: 20px;
+}
+
+
+.home h1 {
+font-size: 2.8rem;
+color: green;
+margin-bottom: 15px;
+}
+
+
+.home p {
+font-size: 1.2rem;
+color: #555;
+margin-bottom: 25px;
+}
+
+
+.links {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 15px;
+}
+
+.links a {
+background: green;
+color: white;
+padding: 12px 25px;
+text-decoration: none;
+border-radius: 8px;
+font-size: 1rem;
+transition: 0.3s ease;
+}
+
+
+.links a:hover {
+background: darkgreen;
+transform: scale(1.05);
+}
+
+
+@media (max-width: 600px) {
+
+
+.home {
+    margin-top: 50px;
+}
+
+.home h1 {
+    font-size: 2rem;
+}
+
+.home p {
+    font-size: 1rem;
+}
+
+.links {
+    flex-direction: column;
+    align-items: center;
+}
+
+.links a {
+    width: 80%;
+    text-align: center;
+    padding: 12px;
+}
+
+
+}
+
+
+@media (max-width: 900px) {
+
+
+.home h1 {
+    font-size: 2.3rem;
+}
+
+.links a {
+    font-size: 0.95rem;
+}
+
+
+}

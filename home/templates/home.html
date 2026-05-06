@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="home">
+    <h1>🌿 Organic Store</h1>
+    <p>Fresh, healthy, and chemical-free fruits and vegetables</p>
+
+
+<div class="links">
+    <a href="{% url 'product_list' %}">View Products</a>
+    <a href="{% url 'register' %}">Register</a>
+    <a href="{% url 'login' %}">Login</a>
+</div>
+
+
+</div>
+
+{% endblock %}

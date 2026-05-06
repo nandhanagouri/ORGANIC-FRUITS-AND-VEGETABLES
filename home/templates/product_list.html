@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/product_list.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="products-container">
+
+    <h2 class="products-title">Products</h2>
+
+    <div class="products">
+        {% for product in products %}
+
+        <div class="card">
+
+           
+            <a href="{% url 'product_detail' product.id %}">
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            </a>
+
+            
+            <h3>{{ product.name }}</h3>
+
+            
+            <p class="rating">
+                {% if product.avg_rating %}
+                    Rating: {{ product.avg_rating|floatformat:1 }} / 5
+                {% else %}
+                    No ratings yet
+                {% endif %}
+            </p>
+
+            <p class="price">₹{{ product.price }}</p>
+
+            <p class="desc">
+                {{ product.description|truncatewords:10 }}
+            </p>
+
+            
+            <div class="btn-group">
+
+                <a href="{% url 'product_detail' product.id %}" class="view-btn">
+                    View Details
+                </a>
+
+                <form method="post" action="{% url 'add_to_cart' product.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="add-btn">
+                        Add to Cart
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+        <p>No products available</p>
+        {% endfor %}
+    </div>
+
+    <a href="{% url 'home' %}" class="back-btn">← Back</a>
+
+</div>
+
+{% endblock %}

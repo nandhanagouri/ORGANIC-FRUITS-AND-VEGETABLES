@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="cart-container">
+    <h2 class="cart-title">Your Cart</h2>
+
+    {% if items %}
+        {% for item in items %}
+        <div class="cart-item">
+
+            {% if item.image %}
+                <img src="{{ item.image }}" alt="{{ item.name }}">
+            {% else %}
+                <img src="{% static 'images/default.png' %}" alt="default">
+            {% endif %}
+            
+            <div class="cart-details">
+                <h3>{{ item.name }}</h3>
+                <p>₹{{ item.price }}</p>
+            </div>
+
+            <div class="cart-actions">
+                
+                <div class="cart-qty">
+                    <a href="{% url 'decrease_qty' item.id %}" class="qty-btn">-</a>
+                    <span>{{ item.quantity }}</span>
+                    <a href="{% url 'increase_qty' item.id %}" class="qty-btn">+</a>
+                </div>
+
+                <div class="cart-price">
+                    ₹{{ item.item_total }}
+                </div>
+
+                <form method="post" action="{% url 'remove_from_cart' item.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="remove-btn">Remove</button>
+                </form>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+        <div class="cart-total">
+            <h3>Total: ₹{{ total }}</h3>
+            <a href="{% url 'checkout' %}" class="checkout-btn">Checkout</a>
+        </div>
+    {% else %}
+        <p>Your cart is empty</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

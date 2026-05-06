@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+    <h2>Login</h2>
+
+    <form method="post" action="">
+        {% csrf_token %}
+
+        {% if messages %}
+            {% for message in messages %}
+                <p style="color:red;">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+
+        <button type="submit" class="auth-btn">Login</button>
+    </form>
+
+    <a href="{% url 'register' %}" class="auth-link">Create Account</a>
+</div>
+
+{% endblock %}
